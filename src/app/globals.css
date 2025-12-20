@@ -1,22 +1,101 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ayurveda-earth: #4A6741;
+  --color-ayurveda-saffron: #FF9933;
+  --color-ayurveda-beige: #F5F5DC;
+  --color-ayurveda-brown: #8B4513;
+  --color-ayurveda-vata: #7E9CD8;
+  --color-ayurveda-pitta: #E2583E;
+  --color-ayurveda-kapha: #88B04B;
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-lora);
+}
+
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F9F7F0;
+  /* Light beige background */
+  --foreground: #2C1810;
+  /* Dark brown text */
+  --primary: #4A6741;
+  /* Earth green */
+  --secondary: #FF9933;
+  /* Saffron */
+  --accent: #8B4513;
+  /* Brown */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base styles */
+@layer base {
+  body {
+    @apply bg-ayurveda-beige text-ayurveda-brown min-h-screen;
+    font-family: 'Inter', sans-serif;
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-bold text-ayurveda-earth;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  a {
+    @apply text-ayurveda-saffron hover:text-ayurveda-earth transition-colors;
+  }
+
+  .btn {
+    @apply px-6 py-2 rounded-lg font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-ayurveda-earth text-white hover:bg-ayurveda-saffron hover:text-ayurveda-earth;
+  }
+
+  .btn-secondary {
+    @apply bg-ayurveda-saffron text-ayurveda-earth hover:bg-ayurveda-earth hover:text-white;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-md dark:bg-gray-900/80;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
 body {
